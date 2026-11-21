@@ -568,6 +568,8 @@ To report a bug in this documentation, open an issue on this repository.
 
 ## About this repository
 
+Both the [Claude marketplace](.claude-plugin/marketplace.json) and the [Codex marketplace](.agents/plugins/marketplace.json) point to the [published plugin directory](plugins/autosheet). To check that a release has matching versions and connection settings, run `python tests/test_distribution.py` with Python 3.9 or newer. The check reads the local manifests and works offline.
+
 This repository is the canonical documentation for Autosheet MCP.
 
 You do not need anything from this repository to use Autosheet MCP. Connecting a client directly to `https://mcp.autosheet.com/mcp` is enough, and there is no server for you to install or run.
