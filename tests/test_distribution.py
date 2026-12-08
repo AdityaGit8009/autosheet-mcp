@@ -26,7 +26,9 @@ class DistributionTests(unittest.TestCase):
         codex = manifest(plugin / ".codex-plugin" / "plugin.json")
         self.assertEqual(claude["version"], codex["version"])
         self.assertRegex(codex["version"], r"^\d+\.\d+\.\d+$")
-        service = manifest(plugin / codex["mcpServers"])["mcpServers"]["autosheet"]
+        config = plugin / ".mcp.json"
+        self.assertEqual((plugin / codex["mcpServers"]).resolve(), config.resolve())
+        service = manifest(config)["mcpServers"]["autosheet"]
         self.assertEqual(service["type"], "http")
         self.assertEqual(service["url"], "https://mcp.autosheet.com/mcp")
         if "mcpServers" in claude:
