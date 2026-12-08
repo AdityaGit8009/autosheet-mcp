@@ -12,11 +12,12 @@ class DistributionTests(unittest.TestCase):
     def test_both_marketplaces_install_the_same_directory(self):
         claude = manifest(ROOT / ".claude-plugin" / "marketplace.json")
         codex = manifest(ROOT / ".agents" / "plugins" / "marketplace.json")
-        claude_entries = {entry["name"]: entry["source"] for entry in claude["plugins"]}
-        codex_entries = {entry["name"]: entry["source"]["path"] for entry in codex["plugins"]}
-        self.assertIn("autosheet", claude_entries)
-        path = (ROOT / claude_entries["autosheet"]).resolve()
-        self.assertEqual(path, (ROOT / codex_entries["autosheet"]).resolve())
+        claude_entries = [entry for entry in claude["plugins"] if entry["name"] == "autosheet"]
+        codex_entries = [entry for entry in codex["plugins"] if entry["name"] == "autosheet"]
+        self.assertEqual(len(claude_entries), 1, "Claude marketplace must list Autosheet once")
+        self.assertEqual(len(codex_entries), 1, "Codex marketplace must list Autosheet once")
+        path = (ROOT / claude_entries[0]["source"]).resolve()
+        self.assertEqual(path, (ROOT / codex_entries[0]["source"]["path"]).resolve())
         self.assertTrue(path.is_relative_to(ROOT))
         self.assertTrue(path.is_dir())
 
